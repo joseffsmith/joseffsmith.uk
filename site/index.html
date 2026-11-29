@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>joseffsmith.uk</title>
+<meta name="description" content="Sites Joe Smith has built and runs on joseffsmith.uk.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
+<style>
+  /* One column: a header line, then the sites as rows (date · address · about), oldest first. */
+  :root {
+    --bg: #FFFFFF;
+    --ink: #17181C;
+    --body: #3F444C;
+    --muted: #555A63;
+    --faint: #8A8F98;
+    --whist: #1E6B4F;
+    --wills: #1F3F86;
+    --recipes: #C23B22;
+    --spotify: #7B2FBF;
+    --bats: #6B6A1F;
+    --font: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.5 var(--font); }
+  a { color: var(--ink); }
+  a:hover { color: #000000; }
+  a:focus-visible { outline: 3px solid var(--ink); outline-offset: 6px; border-radius: 6px; }
+
+  .wrap {
+    max-width: 76rem;
+    margin: 0 auto;
+    padding-block: 2.5rem 3.5rem;
+    padding-left: max(clamp(1rem, 4vw, 3rem), env(safe-area-inset-left, 0px));
+    padding-right: max(clamp(1rem, 4vw, 3rem), env(safe-area-inset-right, 0px));
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+  }
+
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.75rem 2rem; }
+  .home { font-size: 1.15rem; font-weight: 700; text-decoration: none; }
+
+  .sites { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2.75rem; }
+  .site { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 2.5rem; color: inherit; text-decoration: none; }
+  .site:hover { color: inherit; }
+  .date { flex: 0 0 6.5rem; font-size: 0.95rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .host { flex: 1 1 24rem; min-width: 0; font-size: clamp(1.6rem, 3.6vw, 2.75rem); line-height: 1.15; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+  .sub { font-weight: 700; }
+  .dom { color: var(--faint); }
+  .site:hover .sub, .site:focus-visible .sub { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.14em; }
+  .about { flex: 1 1 20rem; min-width: 0; display: flex; flex-direction: column; gap: 0.3rem; }
+  .name { font-size: 1.1rem; font-weight: 700; }
+  .desc { color: var(--body); }
+  .stack { font-size: 0.9rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <a class="home" href="https://joseffsmith.uk">joseffsmith.uk</a>
+  <a href="https://github.com/joseffsmith">github.com/joseffsmith</a>
+</header>
+
+<main>
+<ul class="sites" aria-label="Sites on joseffsmith.uk, oldest first">
+
+  <li>
+    <a class="site" href="https://whist.joseffsmith.uk">
+      <time class="date" datetime="2021-03">Mar 2021</time>
+      <span class="host"><span class="sub" style="color: var(--whist)">whist</span><span class="dom">.joseffsmith.uk</span></span>
+      <span class="about">
+        <strong class="name">Contract Whist</strong>
+        <span class="desc">Scores for contract whist. The longest-running thing here, and now an iPhone and Android app as well.</span>
+        <span class="stack">TypeScript · Capacitor</span>
+      </span>
+    </a>
+  </li>
+
+  <li>
+    <a class="site" href="https://wills.joseffsmith.uk">
+      <time class="date" datetime="2026-02">Feb 2026</time>
+      <span class="host"><span class="sub" style="color: var(--wills)">wills</span><span class="dom">.joseffsmith.uk</span></span>
+      <span class="about">
+        <strong class="name">Gemdarr</strong>
+        <span class="desc">A digital will platform.</span>
+        <span class="stack">TypeScript</span>
+      </span>
+    </a>
+  </li>
+
+  <li>
+    <a class="site" href="https://recipes.joseffsmith.uk">
+      <time class="date" datetime="2026-04">Apr 2026</time>
+      <span class="host"><span class="sub" style="color: var(--recipes)">recipes</span><span class="dom">.joseffsmith.uk</span></span>
+      <span class="about">
+        <strong class="name">Maison</strong>
+        <span class="desc">Our recipes and the week’s meal plan, shared across the household. The shopping list goes straight into the Morrisons basket.</span>
+        <span class="stack">FastAPI · React · SQLite</span>
+      </span>
+    </a>
+  </li>
+
+  <li>
+    <a class="site" href="https://spotify.joseffsmith.uk">
+      <time class="date" datetime="2026-04">Apr 2026</time>
+      <span class="host"><span class="sub" style="color: var(--spotify)">spotify</span><span class="dom">.joseffsmith.uk</span></span>
+      <span class="about">
+        <strong class="name">Dance Anthems Sync</strong>
+        <span class="desc">Copies the tracks from BBC Radio 1’s Dance Anthems into a Spotify playlist.</span>
+        <span class="stack">FastAPI · Spotipy</span>
+      </span>
+    </a>
+  </li>
+
+  <li>
+    <a class="site" href="https://bats.joseffsmith.uk">
+      <time class="date" datetime="2026-05">May 2026</time>
+      <span class="host"><span class="sub" style="color: var(--bats)">bats</span><span class="dom">.joseffsmith.uk</span></span>
+      <span class="about">
+        <strong class="name">Tactical Engine</strong>
+        <span class="desc">A turn-based tactics game in the spirit of Advance Wars, for two players sharing a screen.</span>
+        <span class="stack">TypeScript · Vite</span>
+      </span>
+    </a>
+  </li>
+
+</ul>
+</main>
+
+</div>
+</body>
+</html>

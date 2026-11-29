@@ -1,0 +1,37 @@
+name: Deploy to joseffsmith.uk
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Send site/ to Hetzner
+        env:
+          HOME_DEPLOY_KEY: ${{ secrets.HOME_DEPLOY_KEY }}
+          HETZNER_KNOWN_HOSTS: ${{ vars.HETZNER_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$HOME_DEPLOY_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$HETZNER_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          # The key's forced command on the server (server/home-deploy.sh) reads the tarball from stdin.
+          tar -C site -czf - . | ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes \
+            -o ConnectTimeout=20 root@159.69.153.65
+
+      - name: Check the live page matches this commit
+        run: |
+          curl -fsS --retry 3 --retry-delay 2 https://joseffsmith.uk/ -o live.html
+          cmp live.html site/index.html
+          echo "https://joseffsmith.uk/ is serving this commit's index.html"
