@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Battalion: Ghosts · joseffsmith.uk</title>
+<meta name="description" content="Battalion: Ghosts, urbansquall's 2009 turn-based strategy game, playable again in the browser with Ruffle.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --ink: #17181C;
+    --body: #3F444C;
+    --muted: #555A63;
+    --font: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.5 var(--font); }
+  a { color: var(--ink); }
+  a:hover { color: #000000; }
+  a:focus-visible { outline: 3px solid var(--ink); outline-offset: 6px; border-radius: 6px; }
+
+  .wrap {
+    max-width: 76rem;
+    margin: 0 auto;
+    padding-block: 2.5rem 3.5rem;
+    padding-left: max(clamp(1rem, 4vw, 3rem), env(safe-area-inset-left, 0px));
+    padding-right: max(clamp(1rem, 4vw, 3rem), env(safe-area-inset-right, 0px));
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.75rem 2rem; }
+  .home { font-size: 1.15rem; font-weight: 700; text-decoration: none; }
+
+  h1 { margin: 0; font-size: clamp(1.6rem, 3.6vw, 2.75rem); line-height: 1.15; letter-spacing: -0.01em; }
+  .credit { margin: 0.4rem 0 0; color: var(--body); }
+
+  /* The game's stage is 700×600; scale it down on narrow or short screens so it fits on screen. */
+  #game { width: min(100%, 700px, calc((100svh - 2rem) * 7 / 6)); aspect-ratio: 7 / 6; background: #000000; }
+  #game ruffle-player { width: 100%; height: 100%; display: block; }
+
+  .notes { max-width: 44rem; margin: 0; padding-left: 1.2rem; color: var(--body); display: flex; flex-direction: column; gap: 0.4rem; }
+  .small { font-size: 0.9rem; color: var(--muted); max-width: 44rem; margin: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <a class="home" href="https://joseffsmith.uk">joseffsmith.uk</a>
+</header>
+
+<main>
+  <h1>Battalion: Ghosts</h1>
+  <p class="credit">
+    By <strong>urbansquall</strong>, 2009. Originally published on
+    <a href="https://www.kongregate.com/en/games/urbansquall/battalion-ghosts">Kongregate</a>.
+  </p>
+</main>
+
+<div id="game" role="application" aria-label="Battalion: Ghosts game"></div>
+
+<ul class="notes">
+  <li>The first load takes about 20 seconds: it sits on the Kongregate logo and “loading apis” before the menu appears.</li>
+  <li>Your campaign progress is saved in this browser.</li>
+  <li>Multiplayer and high scores relied on servers that no longer exist, but the campaign, bonus map and level editor all work.</li>
+</ul>
+
+<p class="small">
+  Flash is gone, so the game runs in <a href="https://ruffle.rs">Ruffle</a>, a Flash Player emulator.
+  This copy of the game file has one small fix: its invisible mouse-cursor sprite is made click-through,
+  so the buttons respond reliably in Ruffle. Nothing else has changed.
+  All rights to the game belong to urbansquall.
+</p>
+
+</div>
+
+<script>
+  // Ruffle focuses the player when you press the mouse on it. If the player is partly off screen,
+  // that focus scrolls the page, so the release lands somewhere else and the click is lost.
+  // Focus without scrolling.
+  const nativeFocus = HTMLElement.prototype.focus;
+  HTMLElement.prototype.focus = function (options) {
+    nativeFocus.call(this, { preventScroll: true, ...options });
+  };
+
+  // Requests the game makes that need answering locally or not at all:
+  //  - Kongregate's API file it was built against is gone, so use the generic local API instead.
+  //  - urbansquall's game server, MochiBot and Google Analytics are dead or tracking-only, so
+  //    send those to a path here that doesn't exist, rather than to a third party.
+  const here = new URL(".", location.href).href;
+  window.RufflePlayer = {
+    config: {
+      autoplay: "on",
+      unmuteOverlay: "hidden",
+      contextMenu: "on",
+      quality: "high",
+      logLevel: "error",
+      // The game asks for NO_SCALE; override it so the whole stage shrinks to fit small screens.
+      scale: "showAll",
+      forceScale: true,
+      urlRewriteRules: [
+        [/^https?:\/\/[^/]*kongregate\.com\/flash\/API_AS3[^/]*\.swf.*$/, here + "API_AS3_Local.swf"],
+        [/^https?:\/\/battalionweb\.kongregate\.com\/.*$/, here + "offline"],
+        [/^https?:\/\/[^/]*mochibot\.com\/.*$/, here + "offline"],
+        [/^https?:\/\/[^/]*google-analytics\.com\/.*$/, here + "offline"],
+      ],
+    },
+  };
+</script>
+<script src="https://unpkg.com/@ruffle-rs/ruffle@0.8.0"></script>
+<script>
+  window.addEventListener("load", () => {
+    const player = window.RufflePlayer.newest().createPlayer();
+    document.getElementById("game").appendChild(player);
+    player.load({
+      url: "battalion_ep2_ghosts.swf",
+      parameters: { api_path: here + "API_AS3_Local.swf" },
+      allowScriptAccess: false,
+    });
+  });
+</script>
+</body>
+</html>
